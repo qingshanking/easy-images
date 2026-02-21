@@ -1,0 +1,16 @@
+# .cnb.yml
+main:
+  ## 推送触发
+  push:
+    - stages:
+      - name: sync to GitHub
+        image: tencentcom/git-sync
+        imports:
+          - https://cnb.cool/yanqs/env/-/blob/main/github/easy-images.yml
+        settings:
+            target_url: https://github.com/qingshanking/easy-images.git
+            auth_type: https
+            username: ${EASY_IMAGES_GIT_USERNAME}
+            password: ${EASY_IMAGES_GIT_ACCESS_TOKEN}
+            sync_mode: rebase
+            

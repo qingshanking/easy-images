@@ -1,0 +1,27 @@
+# 配置文件（包含敏感信息）
+config.php
+
+# 上传文件目录
+usr/upload/
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE配置文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.Spotlight-V100
+.Trashes
+ehthumbs.db

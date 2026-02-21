@@ -1,0 +1,89 @@
+<?php
+/**
+ * 配置文件示例
+ *
+ * 本文件包含了网站运行所需的所有配置信息
+ * 包括网站基本配置、文件上传配置和OIDC认证配置
+ *
+ * 使用说明：
+ * 1. 将本文件重命名为 config.php
+ * 2. 根据实际环境修改以下配置项
+ * 3. 切勿将真实的配置文件提交到版本控制系统
+ */
+
+// ============================================================================
+// 网站配置
+// ============================================================================
+$siteConfig = [
+    "title" => "您的网站标题",                       // 网站标题，显示在浏览器标签页和页面标题中
+    "login_title" => "登录 - 您的网站标题",          // 登录页面的标题
+    "site_url" => "https://your-domain.com/",        // 网站基础URL，用于生成完整的文件访问链接
+    "app_name" => "您的应用名称",                    // 应用名称，显示在页面头部
+    "max_file_size" => 10 * 1024 * 1024,         // 最大文件大小（字节），此处为10MB
+];
+
+// ============================================================================
+// 文件上传配置
+// ============================================================================
+$uploadConfig = [
+    "max_file_size" => 10 * 1024 * 1024,         // 最大文件大小（字节），此处为10MB
+    "max_file_size_mb" => 10,                     // 最大文件大小（MB），用于页面显示提示信息
+    "upload_dir" => "usr/upload",                 // 文件上传目录的相对路径
+    "allowed_types" => [                          // 允许上传的文件MIME类型列表
+        "image/jpeg",                             // JPEG图片格式
+        "image/png",                              // PNG图片格式
+        "image/gif",                              // GIF图片格式
+        "image/webp",                             // WebP图片格式
+        "application/pdf",                       // PDF文档
+        "text/plain",                            // 纯文本文件
+        "application/msword",                   // Word文档（.doc）
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // Word文档（.docx）
+        "application/vnd.ms-excel",            // Excel表格（.xls）
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", // Excel表格（.xlsx）
+    ],
+    "allowed_extensions" => [                     // 允许上传的文件扩展名列表（小写）
+        "jpg",                                    // JPEG图片扩展名
+        "jpeg",                                   // JPEG图片扩展名（另一种写法）
+        "png",                                    // PNG图片扩展名
+        "gif",                                    // GIF图片扩展名
+        "webp",                                   // WebP图片扩展名
+        "pdf",                                    // PDF文档扩展名
+        "txt",                                    // 纯文本文件扩展名
+        "doc",                                    // Word文档扩展名（旧版）
+        "docx",                                   // Word文档扩展名（新版）
+        "xls",                                    // Excel表格扩展名（旧版）
+        "xlsx",                                   // Excel表格扩展名（新版）
+    ],
+    "image_extensions" => [                       // 图片文件扩展名列表，用于判断是否显示缩略图预览
+        "jpg",                                    // JPEG图片
+        "jpeg",                                   // JPEG图片
+        "png",                                    // PNG图片
+        "gif",                                    // GIF图片
+        "webp",                                   // WebP图片
+    ],
+    "max_display_files" => 10,                    // 文件列表页面最多显示的文件数量，按上传时间倒序排列
+];
+
+// ============================================================================
+// OIDC认证配置
+// ============================================================================
+$oidcConfig = [
+    "issuer" => "https://your-oidc-provider.com/api/v1/authorize/your-client-id/oidc", // OIDC提供商的issuer URL，用于获取发现端点配置
+    "client_id" => "YOUR_CLIENT_ID",               // OIDC客户端ID，由OIDC提供商分配（必填）
+    "client_secret" => "YOUR_CLIENT_SECRET",        // OIDC客户端密钥，用于客户端身份验证（必填）
+    "redirect_uri" => "https://your-domain.com/index.php", // 认证回调地址，必须与OIDC提供商处注册的地址一致
+    "scope" => "openid profile email",             // 请求的权限范围，openid为必须，profile和email为可选的用户信息
+    "response_type" => "code",                    // 授权码模式，固定值为"code"
+    "state" => "random_state_string",              // 状态参数，用于防止CSRF攻击（实际使用时应生成随机值）
+    "timeout" => 10,                             // HTTP请求超时时间（秒），用于OIDC相关的API请求
+];
+
+// ============================================================================
+// 返回配置
+// ============================================================================
+return [
+    "site" => $siteConfig,   // 网站配置数组
+    "upload" => $uploadConfig, // 文件上传配置数组
+    "oidc" => $oidcConfig,   // OIDC认证配置数组
+];
+?>
